@@ -1,3 +1,4 @@
+import type { FuelType } from './stations';
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 let instance: SupabaseClient | null = null;
 export function configured() {
@@ -11,6 +12,6 @@ export function db(): SupabaseClient {
 export type Station = {
   id: string; name: string; brand: string | null; address: string | null;
   province: string | null; latitude: number; longitude: number;
-  fuel_type: string; status: 'pending'|'approved'|'rejected';
+  fuel_type: FuelType; status: 'pending'|'approved'|'rejected';
   last_verified_at: string | null; created_at: string; photo_path: string | null;
 };

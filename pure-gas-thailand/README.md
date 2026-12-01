@@ -1,12 +1,12 @@
 # PURE GAS Thailand 🇹🇭
 
-Community-sourced map of Thailand stations reportedly selling **ethanol-free Benzine 95** (not Gasohol 95). A mobile-first static Next.js frontend, Supabase Auth + PostgreSQL + Storage, Leaflet + OpenStreetMap, deployed on Cloudflare Pages.
+Community-sourced map of Thailand stations reportedly selling **ethanol-free Benzine 95** or **Bangchak Hi Premium 98+**. Each listing identifies one fuel type. A mobile-first static Next.js frontend, Supabase Auth + PostgreSQL + Storage, Leaflet + OpenStreetMap, deployed on Cloudflare Pages.
 
 > **Current project stage:** deploy-ready source scaffold / public beta candidate. No stations are preloaded, no fuel stock is guaranteed, and external services must be configured. Verify deployment and security testing before inviting public users.
 
 ## Features
 
-- Public searchable map, station cards, GPS proximity sorting, Google Maps directions.
+- Public map with partial-text search, autocomplete for all 77 Thai provinces, a fuel filter, GPS proximity sorting, and Google Maps directions from station pins.
 - Email magic-link authentication.
 - Authenticated station submission with optional pump photo; pending until administrator approval.
 - Member reports: confirm fuel, no longer available, wrong info.
@@ -30,7 +30,7 @@ Visit `http://localhost:3000`.
 ## Supabase configuration
 
 1. Visit https://supabase.com/dashboard and create project `pure-gas-thailand`.
-2. **SQL Editor → New query**: paste contents of `supabase/migrations/0001_init.sql`, run once. Ensure the storage bucket is created. Do this in a new/empty project.
+2. **SQL Editor → New query**: Apply the migrations in order on a new/empty project, starting with `0001_init.sql`. Ensure the storage bucket is created.
 3. **Project Settings → API**: copy **Project URL** into `NEXT_PUBLIC_SUPABASE_URL`, and **publishable/anon key** into `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 4. **Authentication → Providers → Email**: enable email sign in / magic links. Configure email templates and SMTP for real public usage because built-in email is rate limited.
 5. **Authentication → URL Configuration**: Set Site URL to your deployed HTTPS Cloudflare Pages URL; add `http://localhost:3000/**`, `https://YOUR_PROJECT.pages.dev/**` (and custom domain when present) to Redirect URLs.
@@ -96,3 +96,19 @@ No license is granted by default. Add a project and data license before opening 
 ## Connected project (2026-11-17)
 
 Supabase project `pdaukbcswsbtsjraumpf` (Singapore) already has the schema installed, and its security advisor returned no findings after moving the admin helper into a private schema. **Do not rerun the initial SQL migration on this project.** `.env.example` contains only a public URL and publishable key, never a secret/service-role key. Configure Cloudflare Pages environment variables with these public settings; set Auth redirect allowlists in Supabase before public launch. Admin must be enrolled explicitly after first email login.
+
+### Existing Supabase projects
+
+Before deploying the frontend with Hi Premium 98+ submissions, use the SQL Editor to inspect the current check constraint with this read-only query:
+
+```sql
+select conname, pg_get_constraintdef(oid)
+from pg_constraint
+where conrelid = 'public.stations'::regclass and contype = 'c';
+```
+
+If `stations_fuel_type_check` still accepts only `benzine_95`, apply
+`supabase/migrations/0002_allow_bangchak_hi_premium_98_plus.sql` once after review.
+If it already accepts both codes, skip the SQL. If the constraint name or definition differs,
+review the deployed schema before applying. Keep `0001_init.sql` out of this upgrade.
+The new migration retains the old default, existing station rows, and RLS policies.
