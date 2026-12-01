@@ -8,8 +8,7 @@ export default function StationLocationSearch({initialQuery,onChoose}:Props){
   const [loading,setLoading]=useState(false);
   const [message,setMessage]=useState('');
   const [lastSearch,setLastSearch]=useState(0);
-  async function search(e:React.FormEvent<HTMLFormElement>){
-    e.preventDefault();
+  async function search(){
     const term=query.trim();
     if(term.length<3){setMessage('กรอกชื่อปั๊มหรือที่อยู่อย่างน้อย 3 ตัวอักษร');return;}
     if(loading)return;
@@ -40,10 +39,10 @@ export default function StationLocationSearch({initialQuery,onChoose}:Props){
   }
   return <section className="admin-place-search" aria-label="ค้นหาพิกัดสถานีบริการ">
     <b>ค้นหาตำแหน่งจากชื่อปั๊มหรือที่อยู่</b>
-    <form onSubmit={search} className="admin-place-search-form">
+    <div className="admin-place-search-form">
       <input aria-label="ชื่อปั๊มหรือที่อยู่สำหรับค้นหาตำแหน่ง" value={query} onChange={e=>setQuery(e.target.value)} placeholder="ชื่อปั๊ม ถนน อำเภอ จังหวัด" maxLength={180}/>
-      <button className="btn outline" disabled={loading} type="submit">{loading?'กำลังค้นหา...':'ค้นหาพิกัด'}</button>
-    </form>
+      <button className="btn outline" disabled={loading} type="button" onClick={()=>void search()}>{loading?'กำลังค้นหา...':'ค้นหาพิกัด'}</button>
+    </div>
     {message&&<p role="status">{message}</p>}
     {results.length>0&&<div className="admin-place-results" aria-label="ผลการค้นหาตำแหน่ง">
       {results.map((item,i)=><button key={i} type="button" onClick={()=>{onChoose(item.lat,item.lon,item.label);setResults([]);setMessage('เลือกพิกัดแล้ว กรุณาตรวจหมุดบนแผนที่ก่อนอนุมัติ');}}>
