@@ -112,3 +112,13 @@ If `stations_fuel_type_check` still accepts only `benzine_95`, apply
 If it already accepts both codes, skip the SQL. If the constraint name or definition differs,
 review the deployed schema before applying. Keep `0001_init.sql` out of this upgrade.
 The new migration retains the old default, existing station rows, and RLS policies.
+
+
+## Production status — 2026-12-01
+
+- Supabase project `pdaukbcswsbtsjraumpf` has an enrolled first admin (the only signed-in member that submitted the initial test station).
+- Public station records stay unverified/pending until evidence is reviewed and an admin approves them.
+- `station_candidates` is an **admin-only research queue**, not a list of confirmed Benzine 95 retailers. Public directories identify station locations but do not prove the exact fuel grade available today.
+- Production schema has already been updated to accept both `benzine_95` and `bangchak_hi_premium_98_plus`; do **not** re-run migrations 0001–0003 manually on this existing project.
+- The interface labels the second fuel category **แก๊สโซฮอล์ 98+ (มีเอทานอล)**; the stored code is retained for compatibility.
+- Before publicly confirming a candidate, establish GPS location, current grade availability and dated branch-level evidence; preserve source and verification dates.
