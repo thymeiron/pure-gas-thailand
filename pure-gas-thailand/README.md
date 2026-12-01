@@ -122,3 +122,10 @@ The new migration retains the old default, existing station rows, and RLS polici
 - Production schema has already been updated to accept both `benzine_95` and `bangchak_hi_premium_98_plus`; do **not** re-run migrations 0001–0003 manually on this existing project.
 - The interface labels the second fuel category **แก๊สโซฮอล์ 98+ (มีเอทานอล)**; the stored code is retained for compatibility.
 - Before publicly confirming a candidate, establish GPS location, current grade availability and dated branch-level evidence; preserve source and verification dates.
+
+
+## Admin place lookup (2026-12-01)
+
+In Admin → public station candidates → ตรวจสอบหลักฐาน / อนุมัติ, enter a business name or address and press **ค้นหาพิกัด**. Select a result to fill latitude/longitude and review its marker on the embedded map; the pin can be dragged manually. Confirm the correct branch coordinates separately from confirming the fuel type. If location lookup yields no match, use Google Maps/manual pin positioning.
+
+The optional low-volume lookup uses [Photon](https://github.com/komoot/photon) from OpenStreetMap data via manual Admin-triggered search (not autocomplete/batch). Attribute © OpenStreetMap contributors / Photon (komoot); the public demo server is fair-use and may throttle traffic. For higher usage, replace this with a dedicated geocoding service. Matching a location does **not** establish that the station sells ethanol-free Benzine 95. The actual fuel-grade confirmation must rely on evidence from that branch and requires separate Admin approval.
