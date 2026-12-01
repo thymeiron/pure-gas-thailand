@@ -21,7 +21,7 @@ export default function CandidateReview({candidate,onDone}:{candidate:Candidate;
     if(!confirmed){setFeedback('กรุณายืนยันว่าเป็นเบนซิน 95 แท้ ไม่ใช่แก๊สโซฮอล์ 95');return;}
     const latitude=Number(lat),longitude=Number(lon);
     if(!lat||!lon||!Number.isFinite(latitude)||!Number.isFinite(longitude)||latitude<5||latitude>21||longitude<97||longitude>106){setFeedback('กรุณาใส่ GPS จริงของสาขานี้');return;}
-    if(!evidence.startsWith('https://')||note.trim().length<20){setFeedback('ต้องมีลิงก์หลักฐาน HTTPS และคำอธิบายอย่างน้อย 20 ตัวอักษร');return;}
+    if((evidence.trim()&&!evidence.trim().startsWith('https://'))||note.trim().length<20){setFeedback('ระบุวิธีและวันที่ตรวจสอบให้ชัดเจนอย่างน้อย 20 ตัวอักษร ลิงก์หลักฐานไม่บังคับ');return;}
     setBusy(true);setFeedback('');
     const {error}=await db().rpc('approve_station_candidate',{
       p_candidate_id:candidate.id,p_display_name:name.trim(),
@@ -49,8 +49,8 @@ export default function CandidateReview({candidate,onDone}:{candidate:Candidate;
         <label>Latitude *<input style={fieldStyle} type="number" inputMode="decimal" step="any" placeholder="13.7563" required value={lat} onChange={e=>setLat(e.target.value)}/></label>
         <label>Longitude *<input style={fieldStyle} type="number" inputMode="decimal" step="any" placeholder="100.5018" required value={lon} onChange={e=>setLon(e.target.value)}/></label>
       </div>
-      <label>ลิงก์รูปหัวจ่ายหรือหลักฐานรายสาขา (HTTPS) *<input style={fieldStyle} type="url" required placeholder="https://..." value={evidence} onChange={e=>setEvidence(e.target.value)}/></label>
-      <label>รายละเอียดหลักฐานและวันที่ตรวจสอบ *<textarea style={{...fieldStyle,minHeight:95}} required minLength={20} placeholder="ตัวอย่าง: รูปหัวจ่ายระบุ เบนซิน 95 ไม่มีเอทานอล วันที่ตรวจสอบ... ไม่ใช่ Gasohol 95" value={note} onChange={e=>setNote(e.target.value)}/></label>
+      <label>ลิงก์รูปหัวจ่ายหรือหลักฐาน (ไม่บังคับ)<input style={fieldStyle} type="url" placeholder="https://... (ถ้ามี)" value={evidence} onChange={e=>setEvidence(e.target.value)}/></label>
+      <label>วิธีตรวจสอบว่าเป็นเบนซิน 95 แท้ และวันที่ตรวจสอบ *<textarea style={{...fieldStyle,minHeight:95}} required minLength={20} placeholder="เช่น โทรสอบถามพนักงานสาขาเมื่อวันที่... และยืนยันว่าเป็นเบนซิน 95 แท้ ไม่มีเอทานอล ไม่ใช่แก๊สโซฮอล์ 95" value={note} onChange={e=>setNote(e.target.value)}/></label>
       <label style={{display:'flex',alignItems:'flex-start',gap:10,fontWeight:600}}>
         <input style={{width:20,height:20,flexShrink:0}} type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/>
         <span>ตรวจหลักฐานของสาขานี้แล้วว่าเป็น “เบนซิน 95 แท้ ไม่มีเอทานอล” ไม่ใช่แก๊สโซฮอล์ 95 และพิกัดถูกต้อง</span>
