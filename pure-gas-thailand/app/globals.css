@@ -22,3 +22,13 @@
 .fuel-filter select { padding: 7px; border: 1px solid #ccd7cf; border-radius: 8px; background: white; }
 .card-fuel { margin-top: 6px; color: #286644; font-weight: 600; }
 .leaflet-popup-content a.map-directions { display: inline-block; margin-top: 6px; font-weight: 600; }
+
+
+/* Station location picker: works away from the station and on touch screens. */
+.location-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.location-actions .btn{white-space:normal;min-height:44px;padding:10px;font-size:12px}
+.picker-panel{border:1px solid #d9dfd8;background:#f7faf7;padding:10px;border-radius:12px}
+.picker-panel p{margin:0 0 8px!important;color:#485b4c!important;font-size:12px!important}
+.location-picker-map{height:260px;width:100%;border:1px solid #d1ded2;border-radius:10px;overflow:hidden}
+.location-picker-map .leaflet-container{height:100%;width:100%;z-index:0}
+@media(max-width:420px){.location-actions{grid-template-columns:1fr}.location-picker-map{height:220px}}
